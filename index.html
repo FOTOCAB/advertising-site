@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Заказать рекламу</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #000;
+            color: #fff;
+            font-family: 'Inter', Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* =========================
+           ЭФФЕКТ ШУМА
+        ========================= */
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 999;
+            opacity: .055;
+
+            background:
+                repeating-linear-gradient(
+                    0deg,
+                    transparent 0px,
+                    transparent 3px,
+                    #fff 4px
+                );
+        }
+
+        /* =========================
+           ВИНЬЕТКА
+        ========================= */
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 998;
+
+            box-shadow:
+                inset 0 0 180px #000,
+                inset 0 0 80px #000;
+        }
+
+        /* =========================
+           ЯЗЫК
+        ========================= */
+
+        .language-switcher {
+            position: fixed;
+            top: 18px;
+            right: 20px;
+            z-index: 500;
+
+            display: flex;
+
+            border: 1px solid #333;
+            background: #050505;
+        }
+
+        .language-switcher button {
+            border: 0;
+            background: transparent;
+            color: #555;
+
+            padding: 9px 12px;
+
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1px;
+
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .language-switcher button.active {
+            background: #fff;
+            color: #000;
+        }
+
+        .language-switcher button:hover {
+            color: #fff;
+        }
+
+        .language-switcher button.active:hover {
+            color: #000;
+        }
+
+        /* =========================
+           СТРАНИЦА
+        ========================= */
+
+        .page {
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 70px 20px 30px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 720px;
+        }
+
+        /* =========================
+           КАРТОЧКА
+        ========================= */
+
+        .card {
+            position: relative;
+            width: 100%;
+
+            padding: 45px 35px;
+
+            background: rgba(5, 5, 5, .97);
+
+            border: 1px solid #292929;
+
+            box-shadow:
+                0 0 40px rgba(255, 255, 255, .025),
+                0 0 100px rgba(255, 255, 255, .015);
+        }
+
+        .card::before {
+            content: "UNKNOWN // 001";
+
+            position: absolute;
+            top: 13px;
+            right: 15px;
+
+            color: #333;
+
+            font-size: 8px;
+            letter-spacing: 2px;
+        }
+
+        .card::after {
+            content: "SYSTEM ONLINE";
+
+            position: absolute;
+            bottom: 13px;
+            left: 15px;
+
+            color: #222;
+
+            font-size: 8px;
+            letter-spacing: 2px;
+        }
+
+        /* =========================
+           ЛОГО
+        ========================= */
+
+        .logo-wrapper {
+            width: 230px;
+            height: 230px;
+
+            margin: 0 auto 30px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            position: relative;
+        }
+
+        .logo {
+            width: 100%;
+            height: 100%;
+
+            object-fit: contain;
+
+            filter:
+                contrast(1.15)
+                brightness(1.05);
+
+            animation: logoGlitch 5s infinite;
+        }
+
+        .logo-wrapper::before {
+            content: "";
+
+            position: absolute;
+            inset: 15px;
+
+            border: 1px solid #181818;
+
+            pointer-events: none;
+        }
+
+        /* =========================
+           ПРЕВЬЮ САЙТА
+        ========================= */
+
+        .site-preview {
+            width: 100%;
+
+            margin-top: 35px;
+
+            padding: 7px;
+
+            background: #030303;
+
+            border: 1px solid #292929;
+
+            box-shadow:
+                0 0 30px rgba(255,255,255,.03),
+                0 0 80px rgba(255,255,255,.015);
+
+            overflow: hidden;
+        }
+
+        .site-preview-title {
+            padding: 8px 6px;
+
+            color: #444;
+
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .site-preview img {
+            display: block;
+
+            width: 100%;
+            height: auto;
+
+            max-height: 450px;
+
+            object-fit: cover;
+            object-position: top;
+
+            border: 1px solid #222;
+
+            filter: grayscale(100%);
+
+            transition: .3s;
+        }
+
+        .site-preview img:hover {
+            filter: grayscale(0%);
+            transform: scale(1.015);
+        }
+
+        /* =========================
+           ЗАГОЛОВОК
+        ========================= */
+
+        h1 {
+            text-align: center;
+
+            font-size: clamp(30px, 6vw, 48px);
+
+            line-height: 1.05;
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+
+            letter-spacing: -2px;
+
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            max-width: 550px;
+
+            margin: 0 auto 35px;
+
+            text-align: center;
+
+            color: #777;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+        }
+
+        /* =========================
+           КНОПКА
+        ========================= */
+
+        .btn {
+            width: 100%;
+
+            padding: 18px 20px;
+
+            background: #fff;
+            color: #000;
+
+            border: 1px solid #fff;
+
+            font-size: 13px;
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            cursor: pointer;
+
+            transition: .2s;
+        }
+
+        .btn:hover {
+            background: #000;
+            color: #fff;
+
+            box-shadow:
+                0 0 25px rgba(255,255,255,.12);
+        }
+
+        .btn:active {
+            transform: scale(.98);
+        }
+
+        .btn:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        /* =========================
+           ФОРМА
+        ========================= */
+
+        #formPage {
+            display: none;
+        }
+
+        .form-title {
+            font-size: clamp(27px, 5vw, 40px);
+
+            line-height: 1.1;
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+
+            margin-bottom: 15px;
+        }
+
+        .form-description {
+            color: #777;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+            margin-bottom: 32px;
+        }
+
+        .field {
+            margin-bottom: 23px;
+        }
+
+        label {
+            display: block;
+
+            margin-bottom: 9px;
+
+            color: #bdbdbd;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+        }
+
+        .required {
+            color: #fff;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+
+            padding: 15px;
+
+            background: #070707;
+
+            color: #fff;
+
+            border: 1px solid #303030;
+
+            outline: none;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            transition: .2s;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #4e4e4e;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #fff;
+
+            box-shadow:
+                0 0 15px rgba(255,255,255,.06);
+        }
+
+        textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        /* =========================
+           ТЕЛЕФОН
+        ========================= */
+
+        .phone-box {
+            display: flex;
+            gap: 8px;
+        }
+
+        .phone-box select {
+            width: 43%;
+        }
+
+        .phone-box input {
+            width: 57%;
+        }
+
+        /* =========================
+           СОГЛАСИЕ
+        ========================= */
+
+        .agreement {
+            margin: 8px 0 27px;
+
+            padding: 16px;
+
+            background: #080808;
+
+            border: 1px solid #222;
+        }
+
+        .checkbox-label {
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 12px;
+
+            cursor: pointer;
+
+            color: #888;
+
+            font-size: 11px;
+
+            line-height: 1.6;
+
+            text-transform: none;
+
+            letter-spacing: 0;
+        }
+
+        .checkbox-label input {
+            width: 18px;
+            height: 18px;
+
+            min-width: 18px;
+
+            margin-top: 1px;
+
+            accent-color: #fff;
+
+            cursor: pointer;
+        }
+
+        /* =========================
+           SUCCESS
+        ========================= */
+
+        #successPage {
+            display: none;
+        }
+
+        .success {
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 75px;
+            height: 75px;
+
+            margin: 0 auto 28px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid #fff;
+
+            font-size: 30px;
+
+            font-weight: 900;
+        }
+
+        .success-text {
+            max-width: 500px;
+
+            margin: 20px auto 30px;
+
+            color: #777;
+
+            font-size: 14px;
+
+            line-height: 1.8;
+        }
+
+        .success-text strong {
+            color: #fff;
+        }
+
+        /* =========================
+           GLITCH
+        ========================= */
+
+        .glitch {
+            animation: glitchText 5s infinite;
+        }
+
+        @keyframes glitchText {
+
+            0%,
+            90%,
+            100% {
+                transform: translate(0);
+            }
+
+            91% {
+                transform: translate(-2px, 1px);
+            }
+
+            92% {
+                transform: translate(2px, -1px);
+            }
+
+            93% {
+                transform: translate(-1px, 0);
+            }
+
+            94% {
+                transform: translate(0);
+            }
+        }
+
+        @keyframes logoGlitch {
+
+            0%,
+            93%,
+            100% {
+                transform: translate(0);
+            }
+
+            94% {
+                transform: translate(-2px, 0);
+            }
+
+            95% {
+                transform: translate(2px, 1px);
+            }
+
+            96% {
+                transform: translate(0);
+            }
+        }
+
+        /* =========================
+           ОШИБКА
+        ========================= */
+
+        .error-message {
+            display: none;
+
+            margin-top: 15px;
+
+            padding: 12px;
+
+            border: 1px solid #333;
+
+            background: #080808;
+
+            color: #aaa;
+
+            font-size: 12px;
+
+            line-height: 1.5;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            .page {
+                padding: 70px 15px 20px;
+            }
+
+            .card {
+                padding: 40px 20px;
+            }
+
+            .logo-wrapper {
+                width: 190px;
+                height: 190px;
+
+                margin-bottom: 25px;
+            }
+
+            h1 {
+                font-size: 30px;
+                letter-spacing: -1px;
+            }
+
+            .form-title {
+                font-size: 28px;
+            }
+
+            .phone-box {
+                flex-direction: column;
+            }
+
+            .phone-box select,
+            .phone-box input {
+                width: 100%;
+            }
+
+            .language-switcher {
+                top: 12px;
+                right: 12px;
+            }
+
+            .site-preview img {
+                max-height: 350px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         LANGUAGE
+    ========================= -->
+
+    <div class="language-switcher">
+
+        <button
+            id="ruBtn"
+            class="active"
+            onclick="setLanguage('ru')"
+        >
+            RU
+        </button>
+
+        <button
+            id="enBtn"
+            onclick="setLanguage('en')"
+        >
+            EN
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+         HOME
+    ========================= -->
+
+    <section
+        class="page"
+        id="homePage"
+    >
+
+        <div class="container">
+
+            <div class="card">
+
+                <!-- LOGO -->
+
+                <div class="logo-wrapper">
+
+                    <img
+                        src="logo.jpg"
+                        class="logo"
+                        alt="Logo"
+                    >
+
+                </div>
+
+
+                <!-- TITLE -->
+
+                <h1
+                    class="glitch"
+                    data-ru="Заказать рекламу на Telegram аккаунт"
+                    data-en="Order advertising on a Telegram account"
+                >
+                    Заказать рекламу на Telegram аккаунт
+                </h1>
+
+
+                <!-- DESCRIPTION -->
+
+                <p
+                    class="subtitle"
+                    data-ru="Хотите приобрести рекламное размещение? Нажмите кнопку ниже и заполните заявку."
+                    data-en="Would you like to purchase an advertising placement? Click the button below and fill out the application."
+                >
+                    Хотите приобрести рекламное размещение?
+
+                    Нажмите кнопку ниже и заполните заявку.
+                </p>
+
+
+                <!-- BUTTON -->
+
+                <button
+                    class="btn"
+                    onclick="openForm()"
+                    data-ru="Заказать"
+                    data-en="Order"
+                >
+                    Заказать
+                </button>
+
+
+                <!-- =========================
+                     ФОТО САЙТА
+                ========================= -->
+
+                <div class="site-preview">
+
+                    <div class="site-preview-title">
+                        SITE PREVIEW // 01
+                    </div>
+
+                    <img
+                        src="site-preview.jpg"
+                        alt="Предпросмотр сайта"
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FORM
+    ========================= -->
+
+    <section
+        class="page"
+        id="formPage"
+    >
+
+        <div class="container">
+
+            <div class="card">
+
+                <div
+                    class="form-title"
+                    data-ru="Заполнение заявки"
+                    data-en="Application form"
+                >
+                    Заполнение заявки
+                </div>
+
+
+                <p
+                    class="form-description"
+                    data-ru="Чтобы заказать рекламу на Telegram аккаунт, заполните все поля анкеты. Все пункты обязательны для заполнения."
+                    data-en="To order advertising on a Telegram account, please fill in all fields. All fields are required."
+                >
+                    Чтобы заказать рекламу на Telegram аккаунт,
+                    заполните все поля анкеты.
+
+                    Все пункты обязательны для заполнения.
+                </p>
+
+
+                <form id="adForm">
+
+                    <!-- NAME -->
+
+                    <div class="field">
+
+                        <label>
+
+                            <span
+                                data-ru="Ваше имя"
+                                data-en="Your name"
+                            >
+                                Ваше имя
+                            </span>
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="text"
+                            name="name"
+                            required
+                            autocomplete="name"
+                            data-placeholder-ru="Введите ваше имя"
+                            data-placeholder-en="Enter your name"
+                            placeholder="Введите ваше имя"
+                        >
+
+                    </div>
+
+
+                    <!-- TELEGRAM -->
+
+                    <div class="field">
+
+                        <label>
+
+                            <span
+                                data-ru="Ваш Telegram username"
+                                data-en="Your Telegram username"
+                            >
+                                Ваш Telegram username
+                            </span>
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="text"
+                            name="telegram"
+                            placeholder="@username"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- PHONE -->
+
+                    <div class="field">
+
+                        <label>
+
+                            <span
+                                data-ru="Ваш номер телефона"
+                                data-en="Your phone number"
+                            >
+                                Ваш номер телефона
+                            </span>
+
+                            <span class="required">*</span>
+
+                        </label>
+
+
+                        <div class="phone-box">
+
+                            <select
+                                name="country"
+                                required
+                            >
+
+                                <option value="+380">
+                                    🇺🇦 Украина +380
+                                </option>
+
+                                <option value="+7">
+                                    🇷🇺 Россия +7
+                                </option>
+
+                                <option value="+48">
+                                    🇵🇱 Польша +48
+                                </option>
+
+                                <option value="+49">
+                                    🇩🇪 Германия +49
+                                </option>
+
+                                <option value="+33">
+                                    🇫🇷 Франция +33
+                                </option>
+
+                                <option value="+44">
+                                    🇬🇧 Великобритания +44
+                                </option>
+
+                                <option value="+1">
+                                    🇺🇸 США +1
+                                </option>
+
+                                <option value="+39">
+                                    🇮🇹 Италия +39
+                                </option>
+
+                                <option value="+34">
+                                    🇪🇸 Испания +34
+                                </option>
+
+                                <option value="+90">
+                                    🇹🇷 Турция +90
+                                </option>
+
+                                <option value="+420">
+                                    🇨🇿 Чехия +420
+                                </option>
+
+                                <option value="+31">
+                                    🇳🇱 Нидерланды +31
+                                </option>
+
+                            </select>
+
+
+                            <input
+                                type="tel"
+                                name="phone"
+                                placeholder="50 123 45 67"
+                                required
+                                autocomplete="tel"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TARGET USERNAME -->
+
+                    <div class="field">
+
+                        <label>
+
+                            <span
+                                data-ru="Username аккаунта, на который хотите купить рекламу"
+                                data-en="Username of the account you want to advertise on"
+                            >
+                                Username аккаунта,
+                                на который хотите купить рекламу
+                            </span>
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="text"
+                            name="target_username"
+                            placeholder="@username"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- TARGET ID -->
+
+                    <div class="field">
+
+                        <label>
+
+                            <span
+                                data-ru="ID аккаунта, на который хотите заказать рекламу"
+                                data-en="ID of the account you want to advertise on"
+                            >
+                                ID аккаунта,
+                                на который хотите заказать рекламу
+                            </span>
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="text"
+                            name="target_id"
+                            required
+                            data-placeholder-ru="Введите ID аккаунта"
+                            data-placeholder-en="Enter account ID"
+                            placeholder="Введите ID аккаунта"
+                        >
+
+                    </div>
+
+
+                    <!-- REASON -->
+
+                    <div class="field">
+
+                        <label>
+
+                            <span
+                                data-ru="Расскажите подробнее, почему вы покупаете рекламу на этот аккаунт"
+                                data-en="Tell us more about why you want to purchase advertising on this account"
+                            >
+                                Расскажите подробнее,
+                                почему вы покупаете рекламу
+                                на этот аккаунт
+                            </span>
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <textarea
+                            name="reason"
+                            required
+                            data-placeholder-ru="Расскажите подробнее..."
+                            data-placeholder-en="Tell us more..."
+                            placeholder="Расскажите подробнее..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- AGREEMENT -->
+
+                    <div class="agreement">
+
+                        <label class="checkbox-label">
+
+                            <input
+                                type="checkbox"
+                                name="agreement"
+                                required
+                            >
+
+                            <span
+                                data-ru="Я подтверждаю отправку заявки и соглашаюсь с условиями предоставления рекламных услуг. Я подтверждаю, что указанные мной данные являются корректными."
+                                data-en="I confirm that I am submitting this application and agree to the terms of the advertising services. I confirm that the information I provided is correct."
+                            >
+                                Я подтверждаю отправку заявки
+                                и соглашаюсь с условиями
+                                предоставления рекламных услуг.
+
+                                Я подтверждаю, что указанные мной
+                                данные являются корректными.
+                            </span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- SUBMIT -->
+
+                    <button
+                        type="submit"
+                        class="btn"
+                        id="submitButton"
+                        data-ru="Отправить заявку"
+                        data-en="Submit application"
+                    >
+                        Отправить заявку
+                    </button>
+
+
+                    <!-- ERROR -->
+
+                    <div
+                        class="error-message"
+                        id="errorMessage"
+                    >
+                        Не удалось отправить заявку.
+                        Проверьте соединение и попробуйте ещё раз.
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         SUCCESS
+    ========================= -->
+
+    <section
+        class="page"
+        id="successPage"
+    >
+
+        <div class="container">
+
+            <div class="card success">
+
+                <div class="success-icon">
+                    ✓
+                </div>
+
+
+                <h1
+                    class="glitch"
+                    data-ru="Заявка отправлена"
+                    data-en="Application submitted"
+                >
+                    Заявка отправлена
+                </h1>
+
+
+                <p class="success-text">
+
+                    <span
+                        data-ru="Ваша заявка была успешно отправлена."
+                        data-en="Your application has been successfully submitted."
+                    >
+                        Ваша заявка была успешно отправлена.
+                    </span>
+
+                    <br><br>
+
+                    <span
+                        data-ru="Ожидайте ответа в"
+                        data-en="Please wait for a response via"
+                    >
+                        Ожидайте ответа в
+                    </span>
+
+                    <strong>
+                        Telegram
+                    </strong>.
+
+                    <br><br>
+
+                    <span
+                        data-ru="В течение 24 часов с вами свяжется менеджер нашего сайта."
+                        data-en="A manager from our website will contact you within 24 hours."
+                    >
+                        В течение 24 часов с вами свяжется
+                        менеджер нашего сайта.
+                    </span>
+
+                </p>
+
+
+                <button
+                    class="btn"
+                    onclick="location.reload()"
+                    data-ru="Вернуться на главную"
+                    data-en="Return to home"
+                >
+                    Вернуться на главную
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+        /* =========================
+           ЯЗЫК
+        ========================= */
+
+        let currentLanguage = "ru";
+
+
+        function setLanguage(language) {
+
+            currentLanguage = language;
+
+
+            /* Меняем тексты */
+
+            document
+                .querySelectorAll("[data-" + language + "]")
+                .forEach(function(element) {
+
+                    element.textContent =
+                        element.getAttribute(
+                            "data-" + language
+                        );
+
+                });
+
+
+            /* Меняем placeholder */
+
+            document
+                .querySelectorAll(
+                    "[data-placeholder-" + language + "]"
+                )
+                .forEach(function(element) {
+
+                    element.placeholder =
+                        element.getAttribute(
+                            "data-placeholder-" + language
+                        );
+
+                });
+
+
+            /* Переключаем кнопки */
+
+            document
+                .getElementById("ruBtn")
+                .classList
+                .remove("active");
+
+            document
+                .getElementById("enBtn")
+                .classList
+                .remove("active");
+
+
+            document
+                .getElementById(language + "Btn")
+                .classList
+                .add("active");
+
+
+            /* Язык страницы */
+
+            document.documentElement.lang = language;
+
+
+            /* Title */
+
+            if (language === "ru") {
+
+                document.title =
+                    "Заказать рекламу";
+
+            } else {
+
+                document.title =
+                    "Advertising Request";
+
+            }
+
+        }
+
+
+        /* =========================
+           ОТКРЫТЬ ФОРМУ
+        ========================= */
+
+        function openForm() {
+
+            document
+                .getElementById("homePage")
+                .style
+                .display = "none";
+
+
+            document
+                .getElementById("formPage")
+                .style
+                .display = "flex";
+
+
+            document
+                .getElementById("successPage")
+                .style
+                .display = "none";
+
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+
+        /* =========================
+           ОТПРАВКА ЗАЯВКИ
+        ========================= */
+
+        document
+            .getElementById("adForm")
+            .addEventListener(
+                "submit",
+                async function(event) {
+
+                    event.preventDefault();
+
+
+                    /* Проверка обязательных полей */
+
+                    if (!this.checkValidity()) {
+
+                        this.reportValidity();
+
+                        return;
+
+                    }
+
+
+                    const submitButton =
+                        document.getElementById(
+                            "submitButton"
+                        );
+
+
+                    const errorMessage =
+                        document.getElementById(
+                            "errorMessage"
+                        );
+
+
+                    /* Скрываем старую ошибку */
+
+                    errorMessage.style.display =
+                        "none";
+
+
+                    /* Блокируем кнопку */
+
+                    submitButton.disabled = true;
+
+
+                    if (currentLanguage === "ru") {
+
+                        submitButton.textContent =
+                            "ОТПРАВКА...";
+
+                    } else {
+
+                        submitButton.textContent =
+                            "SENDING...";
+
+                    }
+
+
+                    /* Получаем данные формы */
+
+                    const formData =
+                        new FormData(this);
+
+
+                    const data = {
+
+                        name:
+                            formData.get("name"),
+
+                        telegram:
+                            formData.get("telegram"),
+
+                        country:
+                            formData.get("country"),
+
+                        phone:
+                            formData.get("phone"),
+
+                        target_username:
+                            formData.get(
+                                "target_username"
+                            ),
+
+                        target_id:
+                            formData.get(
+                                "target_id"
+                            ),
+
+                        reason:
+                            formData.get("reason"),
+
+                        language:
+                            currentLanguage
+
+                    };
+
+
+                    try {
+
+                        /*
+                            Отправляем данные
+                            на Node.js сервер.
+                        */
+
+                        const response =
+                            await fetch(
+                                "/api/order",
+                                {
+                                    method: "POST",
+
+                                    headers: {
+                                        "Content-Type":
+                                            "application/json"
+                                    },
+
+                                    body:
+                                        JSON.stringify(data)
+                                }
+                            );
+
+
+                        const result =
+                            await response.json();
+
+
+                        if (
+                            !response.ok ||
+                            !result.success
+                        ) {
+
+                            throw new Error(
+                                result.error ||
+                                "Ошибка отправки"
+                            );
+
+                        }
+
+
+                        /* =========================
+                           УСПЕШНАЯ ОТПРАВКА
+                        ========================= */
+
+                        document
+                            .getElementById(
+                                "homePage"
+                            )
+                            .style
+                            .display = "none";
+
+
+                        document
+                            .getElementById(
+                                "formPage"
+                            )
+                            .style
+                            .display = "none";
+
+
+                        document
+                            .getElementById(
+                                "successPage"
+                            )
+                            .style
+                            .display = "flex";
+
+
+                        window.scrollTo({
+                            top: 0,
+                            behavior: "smooth"
+                        });
+
+
+                        /* Очищаем форму */
+
+                        this.reset();
+
+
+                    } catch (error) {
+
+                        console.error(
+                            "Ошибка:",
+                            error
+                        );
+
+
+                        errorMessage.style.display =
+                            "block";
+
+
+                        if (
+                            currentLanguage === "ru"
+                        ) {
+
+                            errorMessage.textContent =
+                                "Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.";
+
+                        } else {
+
+                            errorMessage.textContent =
+                                "Failed to submit the application. Please check your connection and try again.";
+
+                        }
+
+                    }
+
+
+                    /* Разблокируем кнопку */
+
+                    submitButton.disabled =
+                        false;
+
+
+                    if (
+                        currentLanguage === "ru"
+                    ) {
+
+                        submitButton.textContent =
+                            "Отправить заявку";
+
+                    } else {
+
+                        submitButton.textContent =
+                            "Submit application";
+
+                    }
+
+                }
+            );
+
+    </script>
+
+</body>
+
+</html>
+
